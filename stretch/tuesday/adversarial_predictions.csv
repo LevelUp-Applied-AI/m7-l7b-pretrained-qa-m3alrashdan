@@ -1,0 +1,31 @@
+qid,question,context_excerpt,gold_answer,predicted_answer,em,f1,pattern_tag
+ADV_001,How many accounts were affected by the password reset bug?,The company serves 8 million accounts across its education apps. Engineers said ,43000 customer accounts,43000,0,0.5,count-with-unit
+ADV_002,How many employees moved to the new cybersecurity unit?,"TechNova employs 6200 people worldwide. After the breach, 140 security employees",140 security employees,140,0,0.5,count-with-unit
+ADV_003,How many devices received the emergency firmware patch?,"The router maker had shipped 2 million devices since 2021. On Monday, 85000 home",85000 home routers,85000,0,0.5,count-with-unit
+ADV_004,How many subscribers lost access during the streaming outage?,The platform reported 12 million paying subscribers in its annual filing. During,270000 video subscribers,270000,0,0.5,count-with-unit
+ADV_005,How many students joined the tablet pilot?,"The district owns 9000 tablets across all schools. In the spring pilot, 1250 mid",1250 middle school students,1250,0,0.4,count-with-unit
+ADV_006,How many orders were delayed by the warehouse software error?,The retailer processed 1.8 million orders during the sale. A warehouse software ,36000 online orders,36000,0,0.5,count-with-unit
+ADV_007,How many cameras were disabled after the privacy complaint?,The city installed 420 cameras near transit stations. After the privacy complain,58 facial-recognition cameras,58,0,0.5,count-with-unit
+ADV_008,How many messages were exposed by the chat backup flaw?,The messaging app stores billions of messages each week. Investigators said 7100,71000 private messages,71000,0,0.5,count-with-unit
+ADV_009,How many stores joined the cashierless checkout test?,FreshLane operates 640 stores in three countries. Only 24 Denver stores joined t,24 Denver stores,24,0,0.5,count-with-unit
+ADV_010,How much did the city spend on the sensor pilot?,"The city first reserved $2 million for a fiber upgrade. Separately, it spent $75",$750000 in city funds,$750000,0,0.4,money-boundary
+ADV_011,How much funding did the drone startup raise in the seed round?,The drone startup previously received $5 million in government grants. In its se,$12 million in seed funding,$12 million,0,0.5714285714285715,money-boundary
+ADV_012,How much did the game publisher pay for the music license?,The game publisher spent $9 million on marketing for the sequel. It paid $3 mill,$3 million for the music license,$3 million,0,0.5714285714285715,money-boundary
+ADV_013,How much would the industry have lost if the awards show had been canceled?,Hotels expected to lose $1 million from early cancellations. Economists estimate,400 million dollar,400 million dollar,1,1.0,money-boundary
+ADV_014,How much did the startup pay in the privacy settlement?,The startup raised $18 million in Series A funding last year. It paid $2.4 milli,$2.4 million in privacy settlement costs,$2.4 million,0,0.5,money-boundary
+ADV_015,How much did the studio spend on visual effects reshoots?,The studio budgeted $80 million for the entire film. It spent $14 million on vis,$14 million on visual effects reshoots,$14 million,0,0.5,money-boundary
+ADV_016,How much did the retailer refund after the checkout outage?,The retailer reported $6 billion in annual revenue. It refunded $980000 to custo,$980000 to customers,$980000,0,0.5,money-boundary
+ADV_017,How much did the university pay for the cloud migration?,The university signed a $30 million technology plan. It paid $7.5 million for th,$7.5 million for the cloud migration,$7.5 million,0,0.5714285714285715,money-boundary
+ADV_018,How much did the agency allocate to the satellite repair?,"The agency's total launch budget was $220 million. After the malfunction, it all",$16 million to the satellite repair,$16 million,0,0.5714285714285715,money-boundary
+ADV_019,When will the tablet update roll out to all users?,A beta version of the tablet update arrived on March 3 for developers. The compa,April 18 as the all-user rollout date,April 18,0,0.5,date-nearby
+ADV_020,When was the gaming marketplace taken offline?,The gaming marketplace issued refunds on May 5. It was taken offline on May 9 af,May 9 after moderators found a wave of stolen account listings,May 9,0,0.33333333333333337,date-nearby
+ADV_021,When will the documentary premiere on the streaming service?,The documentary won a festival award on June 2. The distributor scheduled July 2,July 21 for the streaming-service premiere,July 21,0,0.5714285714285715,date-nearby
+ADV_022,When did the board approve the cloud migration plan?,The cloud migration plan began as a proposal in 2021. The board approved it on S,September 14 after a six-hour meeting,September 14,0,0.5714285714285715,date-nearby
+ADV_023,When did the privacy review begin?,The app changed its sign-up form on January 8. The formal privacy review began o,February 11 after a parent filed a complaint,February 11,0,0.5,date-nearby
+ADV_024,When will the new moderation rules take effect?,The platform published draft rules on October 6. The new moderation rules take e,November 1 for creators and advertisers,November 1,0,0.5,date-nearby
+ADV_025,When did the satellite malfunction occur?,The rocket launched successfully on August 3. The satellite malfunction occurred,August 4 during a scheduled antenna test,August 4,0,0.5,date-nearby
+ADV_026,When did the company disclose the breach?,"The breach began on December 12, according to investigators. The company disclos",December 19 in a notice to affected customers,December 19,0,0.4444444444444445,date-nearby
+ADV_027,When will the headset ship to early buyers?,Preorders opened on April 2. The headset will ship to early buyers on June 7 bef,June 7 before retail sales start later that month,June 7,0,0.3636363636363636,date-nearby
+ADV_028,How many accounts were affected by the password reset bug?,Engineers said 43000 accounts were affected by the password reset bug.,43000,43000,1,1.0,control
+ADV_029,How much did the city spend on the sensor pilot?,The city spent $750000 on the sensor pilot.,$750000,$750000,1,1.0,control
+ADV_030,When will the tablet update roll out to all users?,The tablet update will roll out to all users on April 18.,April 18,April 18,1,1.0,control

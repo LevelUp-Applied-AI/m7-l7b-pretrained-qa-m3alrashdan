@@ -23,10 +23,12 @@ def load_adversarial_set(path: str = "stretch/tuesday/adversarial_set.csv") -> p
 
     Verifies columns: qid, question, context, gold_answer, pattern_tag.
     """
-    # TODO: read the CSV at the given path
-    # TODO: verify all five required columns exist; raise a clear error if any are missing
-    # TODO: return the DataFrame
-    raise NotImplementedError("load_adversarial_set not implemented")
+    df = pd.read_csv(path)
+    required = {"qid", "question", "context", "gold_answer", "pattern_tag"}
+    missing = required - set(df.columns)
+    if missing:
+        raise ValueError(f"{path} is missing required columns: {missing}")
+    return df
 
 
 def evaluate_adversarial(qa, df: pd.DataFrame) -> dict:
@@ -40,11 +42,31 @@ def evaluate_adversarial(qa, df: pd.DataFrame) -> dict:
           "predictions": [ ... lab.evaluate_qa-shaped entries plus pattern_tag ... ],
         }
     """
-    # TODO: call lab.evaluate_qa for the aggregate metrics + predictions list
-    # TODO: enrich each prediction with its pattern_tag (lookup from df by qid)
-    # TODO: compute per-pattern aggregates (group by pattern_tag, mean em + f1, count)
-    # TODO: return the combined dict
-    raise NotImplementedError("evaluate_adversarial not implemented")
+    result = lab.evaluate_qa(qa, df[["qid", "question", "context", "gold_answer"]])
+    tag_by_qid = dict(zip(df["qid"], df["pattern_tag"]))
+
+    predictions = []
+    for pred in result["predictions"]:
+        enriched = dict(pred)
+        enriched["pattern_tag"] = tag_by_qid[pred["qid"]]
+        predictions.append(enriched)
+
+    pred_df = pd.DataFrame(predictions)
+    per_pattern = {}
+    for tag, group in pred_df.groupby("pattern_tag", sort=True):
+        per_pattern[tag] = {
+            "em": float(group["em"].mean()),
+            "f1": float(group["f1"].mean()),
+            "n": int(len(group)),
+        }
+
+    return {
+        "em": result["em"],
+        "f1": result["f1"],
+        "n": result["n"],
+        "per_pattern": per_pattern,
+        "predictions": predictions,
+    }
 
 
 def main() -> None:
